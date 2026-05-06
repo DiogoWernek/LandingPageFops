@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="FOPS é o marketplace brasileiro que conecta quem precisa de serviço com profissionais verificados — encanamento, elétrica, limpeza e mais, perto de você."/>
+  <title>FOPS — Serviço é rápido. A gente só acelera.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body data-audience="cliente">
+
+<!-- ════════════════════════════════════════════ NAV ═══════ -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="FOPS">
+        <img src="assets/logo.svg" alt=""/>
+        <span>FOPS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how">Como funciona</a>
+        <a href="#cats">Categorias</a>
+        <a href="#trust">Segurança</a>
+        <a href="#pro">Profissionais</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-spacer"></div>
+      <div class="nav-toggle" role="tablist" aria-label="Público">
+        <button class="active" data-for="cliente"
+                onclick="setAudience('cliente')" aria-pressed="true">Cliente</button>
+        <button data-for="profissional"
+                onclick="setAudience('profissional')" aria-pressed="false">Profissional</button>
+      </div>
+      <a href="#download" class="nav-cta fops-btn fops-btn--primary"
+         style="padding:10px 16px;font-size:13px;margin-left:8px;">
+        Baixar app
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════ HERO ══════ -->
+<section class="hero" id="hero">
+  <div class="spark-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left -->
+      <div>
+        <div class="hero-eyebrow reveal">
+          <span class="dot"></span>
+          <span data-aud="cliente">Disponível em São Paulo · Rio · BH</span>
+          <span data-aud="profissional">+12.000 profissionais já cadastrados</span>
+        </div>
+
+        <h1 class="reveal">
+          <span data-aud="cliente">
+            <span class="underline-mark">Serviço</span> é rápido.<br/>
+            <span class="accent">A gente só acelera.</span>
+          </span>
+          <span data-aud="profissional">
+            Mais clientes.<br/>
+            <span class="accent">Menos burocracia.</span>
+          </span>
+        </h1>
+
+        <p class="hero-sub reveal">
+          <span data-aud="cliente">
+            Encontre profissionais verificados pra encanamento, elétrica, limpeza e mais — perto de você, com orçamento na hora.
+          </span>
+          <span data-aud="profissional">
+            Receba pedidos do seu bairro, envie orçamentos em segundos e cresça sua agenda. Sem mensalidade.
+          </span>
+        </p>
+
+        <div class="hero-ctas reveal" id="download">
+          <!-- Apple Store -->
+          <a href="#" class="store-btn">
+            <svg width="22" height="26" viewBox="0 0 24 28" fill="currentColor">
+              <path d="M19.7 14.5c0-3 2.4-4.4 2.5-4.5-1.4-2-3.5-2.3-4.3-2.3-1.8-.2-3.5 1.1-4.5 1.1-1 0-2.3-1-3.9-1-2 0-3.9 1.2-4.9 3-2.1 3.6-.5 9 1.5 12 1 1.4 2.2 3 3.7 3 1.5-.1 2.1-1 3.9-1 1.9 0 2.4 1 3.9 1 1.6 0 2.7-1.4 3.7-2.9 1.2-1.7 1.6-3.3 1.6-3.4 0 0-3.1-1.2-3.2-4.7zM16.6 5c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.6.8-3.5 1.8-.7.9-1.4 2.3-1.2 3.6 1.4.1 2.7-.7 3.5-1.6z"/>
+            </svg>
+            <div>
+              <div class="label-small">Baixar na</div>
+              <div class="label-big">App Store</div>
+            </div>
+          </a>
+          <!-- Google Play -->
+          <a href="#" class="store-btn">
+            <svg width="22" height="24" viewBox="0 0 24 26" fill="none">
+              <path d="M3 1l16 12L3 25z" fill="#FF5A1F"/>
+              <path d="M3 1v24l9-12z" fill="#FFA079"/>
+              <path d="M19 13L13 7l6 6 6 6-6-6z" fill="#FFD700" opacity="0.9"/>
+            </svg>
+            <div>
+              <div class="label-small">Disponível no</div>
+              <div class="label-big">Google Play</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="hero-meta reveal">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="stars">
+              <!--stars injected by JS-->
+            </span>
+            <strong style="color:var(--ink-900)">4.8</strong>
+            <span>· 2.300 avaliações</span>
+          </div>
+          <span style="color:var(--ink-300)">·</span>
+          <span>Grátis pra baixar</span>
+        </div>
+      </div>
+
+      <!-- Right — phone mockup -->
+      <div class="hero-visual reveal-fade">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="hero-phone"></div>
+        </div>
+        <!-- Float cards injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ STATS ═════ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-num" data-target="12.4" data-decimals="1" data-accent-suffix="K+">
+          <span class="num-value">0</span><span class="accent">K+</span>
+        </div>
+        <div class="stat-label">Profissionais verificados</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num" data-target="48" data-accent-suffix="+">
+          <span class="num-value">0</span><span class="accent">+</span>
+        </div>
+        <div class="stat-label">Cidades atendidas</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num" data-target="92" data-accent-suffix="%">
+          <span class="num-value">0</span><span class="accent">%</span>
+        </div>
+        <div class="stat-label">Pedidos respondidos &lt; 1h</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num" data-target="4.8" data-decimals="1">
+          <span class="num-value">0</span>
+        </div>
+        <div class="stat-label">Avaliação média</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ HOW ═══════ -->
+<section class="how" id="how">
+  <div class="container">
+    <span class="section-eyebrow reveal">Como funciona</span>
+    <h2 class="section-title reveal">
+      <span data-aud="cliente">Do problema à solução em 3 passos.</span>
+      <span data-aud="profissional">Comece a receber pedidos em 3 passos.</span>
+    </h2>
+    <p class="section-sub reveal">
+      <span data-aud="cliente">Sem ligar pra ninguém, sem pesquisar no Google. Tudo no app.</span>
+      <span data-aud="profissional">Sem mensalidade, sem comissão pesada. Você decide quando e quanto cobrar.</span>
+    </p>
+
+    <!-- Cliente steps -->
+    <div class="steps" data-aud="cliente" id="steps-cliente">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <h3>Publica seu pedido</h3>
+        <p>Diga o que precisa, mande fotos, escolha o raio. Leva 1 minuto.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Receba orçamentos</h3>
+        <p>Profissionais por perto te respondem com preço, prazo e portfólio.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Resolva e avalie</h3>
+        <p>Conversa direto pelo app, paga depois do serviço, avalia o profissional.</p>
+      </div>
+    </div>
+
+    <!-- Profissional steps -->
+    <div class="steps" data-aud="profissional" id="steps-pro">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h3>Cadastra e verifica</h3>
+        <p>Envie documentos uma vez. Aprovação em até 24h.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88"/></svg>
+        </div>
+        <h3>Veja pedidos do seu bairro</h3>
+        <p>Filtre por categoria, raio e horário. Sem leads pagos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H4a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14V8H6a2 2 0 0 0-2 2"/><circle cx="16" cy="14" r="1.5"/></svg>
+        </div>
+        <h3>Trabalhe e receba</h3>
+        <p>Envie orçamento, combine pelo chat e receba pelo app — sem taxa de adesão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ MOCKUPS ═══ -->
+<section class="mockups" id="mockups">
+  <div class="container">
+    <span class="section-eyebrow reveal">O app</span>
+    <h2 class="section-title reveal">Pensado pra resolver — não pra impressionar.</h2>
+    <p class="section-sub reveal">
+      Cada tela do FOPS tem um único trabalho. Nada de feeds infinitos pra te prender. Você abre, resolve, fecha.
+    </p>
+    <div class="mockups-track">
+      <div class="mockup-card reveal">
+        <div class="mockup-phone">
+          <div class="mockup-phone-screen" id="mock-home"></div>
+        </div>
+        <div class="mockup-label"><span class="num">01</span><span class="name">Início</span></div>
+        <p class="mockup-desc">Verifique seus documentos uma vez e desbloqueie pedidos de todas as categorias.</p>
+      </div>
+      <div class="mockup-card reveal">
+        <div class="mockup-phone">
+          <div class="mockup-phone-screen" id="mock-feed"></div>
+        </div>
+        <div class="mockup-label"><span class="num">02</span><span class="name">Feed</span></div>
+        <p class="mockup-desc">Solicitações reais do seu bairro, atualizadas em tempo real, com fotos e contexto.</p>
+      </div>
+      <div class="mockup-card reveal">
+        <div class="mockup-phone">
+          <div class="mockup-phone-screen" id="mock-map"></div>
+        </div>
+        <div class="mockup-label"><span class="num">03</span><span class="name">Mapa</span></div>
+        <p class="mockup-desc">Veja pedidos no raio que você escolher. Pino azul, amarelo, verde — cada categoria tem cor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ CATS ══════ -->
+<section class="cats" id="cats">
+  <div class="container">
+    <span class="section-eyebrow reveal">Categorias</span>
+    <h2 class="section-title reveal">Tudo que cabe num dia que você não quer perder.</h2>
+    <p class="section-sub reveal">
+      Oito categorias hoje, mais a caminho. Se o que você precisa não está aqui, mande mensagem que a gente abre.
+    </p>
+    <div class="cats-grid" id="cats-grid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ TRUST ═════ -->
+<section class="trust" id="trust">
+  <div class="container">
+    <div class="trust-card">
+      <div class="trust-grid">
+        <div>
+          <span class="section-eyebrow reveal">Segurança</span>
+          <h2 class="reveal" style="margin-top:12px;">
+            Profissional <span style="color:var(--brand-500)">verificado</span>.<br/>
+            Conversa criptografada.<br/>
+            Pagamento protegido.
+          </h2>
+          <p class="reveal" style="color:rgba(255,255,255,.7);font-size:17px;line-height:1.6;margin-top:16px;">
+            A gente checa CPF, antecedentes e endereço de todo profissional antes de soltar pra base. Quando alguma coisa dá errado, a gente entra no meio.
+          </p>
+        </div>
+        <div class="trust-features">
+          <div class="trust-feat reveal">
+            <div class="feat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div>
+              <h4>Verificação de identidade</h4>
+              <p>CPF, RG e selfie comparados com base oficial. Selo azul só aparece após aprovação manual.</p>
+            </div>
+          </div>
+          <div class="trust-feat reveal">
+            <div class="feat-icon brand">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h4>Chat com criptografia ponta-a-ponta</h4>
+              <p>Sua localização exata nunca aparece no chat — só o bairro, e só depois do orçamento aceito.</p>
+            </div>
+          </div>
+          <div class="trust-feat reveal">
+            <div class="feat-icon ok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H4a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14V8H6a2 2 0 0 0-2 2"/><circle cx="16" cy="14" r="1.5"/></svg>
+            </div>
+            <div>
+              <h4>Pagamento liberado quando você aprovar</h4>
+              <p>O profissional só recebe depois que você confirmar que o serviço foi feito.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ PRO ═══════ -->
+<section class="pro" id="pro">
+  <div class="container">
+    <div class="pro-grid">
+      <div>
+        <span class="section-eyebrow reveal">Para profissionais</span>
+        <h2 class="reveal">Seu próximo cliente<br/>tá aqui do lado.</h2>
+        <p class="pro-sub reveal">
+          FOPS é gratuito pra cadastrar. Você só paga quando fecha um serviço — uma taxa baixa, transparente, sem mensalidade escondida.
+        </p>
+        <ul class="pro-perks reveal">
+          <li>
+            <span class="check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Sem mensalidade. Sem leads pagos.
+          </li>
+          <li>
+            <span class="check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Veja só pedidos do seu bairro e categoria.
+          </li>
+          <li>
+            <span class="check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Pagamento direto pelo app, em até 1 dia útil.
+          </li>
+          <li>
+            <span class="check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Selo azul depois da verificação — clientes confiam mais.
+          </li>
+        </ul>
+        <a href="#" class="pro-cta reveal">
+          Quero virar profissional FOPS
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="pro-card-stack reveal-fade">
+        <!-- Earnings card -->
+        <div class="pcs-card" style="top:0;left:0;right:60px;transform:rotate(-3deg)">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500);">Esta semana</span>
+            <span style="padding:3px 8px;border-radius:999px;background:rgba(18,140,90,.13);color:var(--ok-500);font-size:10px;font-weight:700;">+24%</span>
+          </div>
+          <div style="font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-.025em;margin-top:8px;">R$ 1.840,00</div>
+          <div style="font-size:12px;color:var(--ink-500);margin-top:4px;">7 serviços concluídos</div>
+          <svg width="100%" height="48" viewBox="0 0 240 48" style="margin-top:10px">
+            <path d="M0 38 L30 32 L60 35 L90 22 L120 26 L150 14 L180 18 L210 8 L240 12" stroke="#FF5A1F" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 38 L30 32 L60 35 L90 22 L120 26 L150 14 L180 18 L210 8 L240 12 L240 48 L0 48 Z" fill="#FF5A1F" opacity=".1"/>
+          </svg>
+        </div>
+        <!-- New request notification -->
+        <div class="pcs-card" style="top:200px;left:80px;right:0;transform:rotate(3deg)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(30,58,255,.13);color:#1E3AFF;display:flex;align-items:center;justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--ink-500);font-weight:600;">Novo pedido · 800 m</div>
+              <div style="font-size:14px;font-weight:700;color:var(--ink-900);margin-top:1px;">Vazamento na pia</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-500);line-height:1.5;">"Vazamento embaixo da pia, molha o armário. Preciso resolver hoje."</div>
+          <button style="margin-top:12px;width:100%;padding:10px 14px;border-radius:12px;border:0;background:var(--ink-900);color:white;font-family:var(--font-text);font-size:12px;font-weight:700;box-shadow:0 2px 0 var(--brand-500);">
+            Enviar orçamento
+          </button>
+        </div>
+        <!-- Verified badge -->
+        <div class="pcs-card" style="top:360px;left:20px;right:120px;transform:rotate(-2deg);padding:14px 18px;display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:999px;background:var(--trust-500);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--ink-900)">Verificado</div>
+            <div style="font-size:11px;color:var(--ink-500)">Aprovado em 18h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ FAQ ═══════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="section-eyebrow reveal">Perguntas frequentes</span>
+      <h2 class="section-title reveal" style="margin:0 auto">Antes que você pergunte.</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span>O FOPS é gratuito?</span>
+          <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Sim. Baixar e usar o app é grátis pra cliente e pra profissional. O profissional só paga uma taxa pequena quando fecha um serviço.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span>Em quais cidades o FOPS está disponível?</span>
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Hoje cobrimos as principais capitais — São Paulo, Rio, Belo Horizonte, Brasília, Curitiba, Porto Alegre, Salvador e Recife — e estamos expandindo para 40+ cidades até o final do ano.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span>Como sei que o profissional é confiável?</span>
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Todos passam por verificação de CPF, RG e antecedentes antes do selo azul aparecer. Você também vê avaliações reais de outros clientes da plataforma.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span>E se algo der errado durante o serviço?</span>
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">O pagamento fica retido até você aprovar. Se houver problema, nossa equipe entra em contato em até 2h e a gente resolve junto. Reembolso integral nas primeiras 48h.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span>Como funciona o pagamento?</span>
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Você combina o valor com o profissional no app, paga via Pix ou cartão, e o valor só é liberado pro profissional depois que você confirmar a conclusão.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span>Sou profissional. Como começo?</span>
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Baixe o app, escolha "Sou profissional", envie seus documentos. A aprovação leva até 24h. Depois disso você já pode receber pedidos no seu bairro.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ FINAL CTA ═ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <h2 class="reveal">
+        <span data-aud="cliente">Resolve hoje. <span class="accent">No app.</span></span>
+        <span data-aud="profissional">Comece a faturar. <span class="accent">Hoje.</span></span>
+      </h2>
+      <p class="reveal">
+        <span data-aud="cliente">Baixe o FOPS e publique sua primeira solicitação. Os profissionais respondem em até 1 hora.</span>
+        <span data-aud="profissional">Cadastre-se em 5 minutos. A primeira aprovação vem em até 24h.</span>
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="#" class="store-btn" style="background:white;color:var(--ink-900);box-shadow:0 3px 0 var(--brand-500)">
+          <svg width="22" height="26" viewBox="0 0 24 28" fill="currentColor"><path d="M19.7 14.5c0-3 2.4-4.4 2.5-4.5-1.4-2-3.5-2.3-4.3-2.3-1.8-.2-3.5 1.1-4.5 1.1-1 0-2.3-1-3.9-1-2 0-3.9 1.2-4.9 3-2.1 3.6-.5 9 1.5 12 1 1.4 2.2 3 3.7 3 1.5-.1 2.1-1 3.9-1 1.9 0 2.4 1 3.9 1 1.6 0 2.7-1.4 3.7-2.9 1.2-1.7 1.6-3.3 1.6-3.4 0 0-3.1-1.2-3.2-4.7zM16.6 5c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.6.8-3.5 1.8-.7.9-1.4 2.3-1.2 3.6 1.4.1 2.7-.7 3.5-1.6z"/></svg>
+          <div><div class="label-small">Baixar na</div><div class="label-big">App Store</div></div>
+        </a>
+        <a href="#" class="store-btn" style="background:white;color:var(--ink-900);box-shadow:0 3px 0 var(--brand-500)">
+          <svg width="22" height="24" viewBox="0 0 24 26" fill="none"><path d="M3 1l16 12L3 25z" fill="#FF5A1F"/><path d="M3 1v24l9-12z" fill="#FFA079"/><path d="M19 13L13 7l6 6 6 6-6-6z" fill="#FFD700" opacity="0.9"/></svg>
+          <div><div class="label-small">Disponível no</div><div class="label-big">Google Play</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ FOOTER ════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt=""/>
+          FOPS
+        </div>
+        <p class="footer-tagline">De quem precisa, pra quem faz. Marketplace brasileiro de serviços locais verificados.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Produto</h5>
+        <ul>
+          <li><a href="#how">Como funciona</a></li>
+          <li><a href="#cats">Categorias</a></li>
+          <li><a href="#pro">Para profissionais</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#">Sobre</a></li>
+          <li><a href="#">Imprensa</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">LGPD</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FOPS · fops.com.br · CNPJ a definir</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter/X">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
