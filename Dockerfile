@@ -5,4 +5,4 @@ FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 
 # Expõe a porta 80
-EXPOSE 80
+EXPOSE 8003
