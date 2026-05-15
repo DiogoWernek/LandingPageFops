@@ -1,8 +1,8 @@
 # Usa uma imagem oficial do Nginx como base
 FROM nginx:alpine
 
-# Copia o arquivo index.html para o diretório padrão do Nginx
-COPY index.html /usr/share/nginx/html/index.html
+# Copia todos os arquivos estáticos para o diretório padrão do Nginx
+COPY . /usr/share/nginx/html/
 
 # Expõe a porta 80
-EXPOSE 8003
+EXPOSE 80
