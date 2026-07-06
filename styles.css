@@ -123,7 +123,12 @@ body[data-audience="profissional"] [data-aud="cliente"]      { display: none !im
 
 /* Toggle — sliding pill */
 .nav-toggle {
-  display: inline-flex; background: var(--ink-100);
+  /* grid (não flex) garante colunas de largura IGUAL mesmo num container
+     sem largura fixa — com flex:1 num inline-flex "shrink-to-fit" não há
+     espaço sobrando pro flex-grow distribuir, então "Profissional" (palavra
+     mais longa) ficava mais largo que "Cliente" e o pill não alinhava em 50% */
+  display: inline-grid; grid-template-columns: repeat(2, 1fr);
+  background: var(--ink-100);
   border-radius: var(--pill); padding: 4px;
   position: relative;
 }
@@ -137,9 +142,6 @@ body[data-audience="profissional"] [data-aud="cliente"]      { display: none !im
 body[data-audience="cliente"]      .nav-toggle::before { left: 4px; right: 50%; }
 body[data-audience="profissional"] .nav-toggle::before { left: 50%; right: 4px; }
 .nav-toggle button {
-  /* flex:1 garante largura igual entre "Cliente" e "Profissional"
-     — necessário para o pill ::before aterrissar exatamente em 50% */
-  flex: 1;
   background: transparent; border: 0;
   padding: 8px 16px; border-radius: var(--pill);
   font-weight: 600; font-size: 13px; color: var(--ink-500);
@@ -156,10 +158,10 @@ body[data-audience="profissional"] .nav-toggle::before { left: 50%; right: 4px; 
 }
 .fops-btn--primary {
   background: var(--brand-500); color: white;
-  box-shadow: 0 3px 0 var(--brand-700);
+  box-shadow: var(--nudge);
 }
-.fops-btn--primary:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--brand-700); }
-.fops-btn--primary:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--brand-700); }
+.fops-btn--primary:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink-900); }
+.fops-btn--primary:active { transform: translateY(1px); box-shadow: var(--nudge-press); }
 
 @media (min-width: 900px) {
   .nav-links { display: flex; }
